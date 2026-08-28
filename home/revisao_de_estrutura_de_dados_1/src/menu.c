@@ -293,20 +293,34 @@ void menuExecutar(void) {
         printf("\n");
 
         switch (opcao) {
-            case 1:  cadastrar(&lista, &raiz);          break;
-            case 2:  listaExibir(lista);                break;
-            case 3:  buscarNaLista(lista);              break;
-            case 4:  remover(&lista, &raiz);            break;
-            case 5:  exibirQuantidade(lista);           break;
-            case 6:  exibirMaiorSalario(lista);         break;
-            case 7:  buscarNaArvore(raiz);              break;
-            case 8:  arvoreEmOrdem(raiz);               break;
-            case 9:  arvorePreOrdem(raiz);              break;
-            case 10: arvorePosOrdem(raiz);              break;
-            case 11: printf("Altura da arvore: %d\n", arvoreAltura(raiz));         break;
-            case 12: printf("Folhas na arvore: %d\n", arvoreContarFolhas(raiz));   break;
-            case 0:  printf("Encerrando.\n");           break;
-            default: printf("Opcao inexistente.\n");    break;
+            case 1:  cadastrar(&lista, &raiz);
+                break;
+            case 2:  listaExibir(lista);
+                break;
+            case 3:  buscarNaLista(lista);
+                break;
+            case 4:  remover(&lista, &raiz);
+                break;
+            case 5:  exibirQuantidade(lista);
+                break;
+            case 6:  exibirMaiorSalario(lista);
+                break;
+            case 7:  buscarNaArvore(raiz);
+                break;
+            case 8:  arvoreEmOrdem(raiz);
+                break;
+            case 9:  arvorePreOrdem(raiz);
+                break;
+            case 10: arvorePosOrdem(raiz);
+                break;
+            case 11: printf("Altura da arvore: %d\n", arvoreAltura(raiz));
+                break;
+            case 12: printf("Folhas na arvore: %d\n", arvoreContarFolhas(raiz));
+                break;
+            case 0:  printf("Encerrando.\n");
+                break;
+            default: printf("Opcao inexistente.\n");
+                break;
         }
 
         if (opcao == 0) {
