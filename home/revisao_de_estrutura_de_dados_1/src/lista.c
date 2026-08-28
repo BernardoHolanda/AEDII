@@ -4,7 +4,7 @@
 #include "lista.h"
 
 
-NoLista *criarNo(int matricula, const char *nome, int idade, float salario) {
+NoLista *listaCriarNo(int matricula, const char *nome, int idade, float salario) {
     NoLista *novo = malloc(sizeof(NoLista));
     if (novo == NULL) {
         return NULL;
@@ -20,7 +20,7 @@ NoLista *criarNo(int matricula, const char *nome, int idade, float salario) {
     return novo;
 }
 
-void inserirFim(NoLista **inicio, NoLista *novo) {
+void listaInserirFim(NoLista **inicio, NoLista *novo) {
     if (novo == NULL) {
         fprintf(stderr, "Erro: memoria insuficiente\n");
         return;
@@ -39,7 +39,7 @@ void inserirFim(NoLista **inicio, NoLista *novo) {
     atual->proximo = novo;
 }
 
-void listar(NoLista *inicio) {
+void listaExibir(NoLista *inicio) {
     if (inicio == NULL) {
         printf("Nenhum funcionario cadastrado.\n");
         return;
@@ -56,7 +56,7 @@ void listar(NoLista *inicio) {
     printf("=============================\n");
 }
 
-NoLista *buscar(NoLista *inicio, int matricula) {
+NoLista *listaBuscar(NoLista *inicio, int matricula) {
     while (inicio != NULL) {
         if (inicio->dados.matricula == matricula) {
             return inicio;
@@ -66,7 +66,7 @@ NoLista *buscar(NoLista *inicio, int matricula) {
     return NULL;
 }
 
-int remover(NoLista **inicio, int matricula) {
+int listaRemover(NoLista **inicio, int matricula) {
     NoLista *atual = *inicio;
     NoLista *anterior = NULL;
 
@@ -87,7 +87,7 @@ int remover(NoLista **inicio, int matricula) {
     return 1;
 }
 
-int contar(NoLista *inicio) {
+int listaContar(NoLista *inicio) {
     int total = 0;
 
     while (inicio != NULL) {
@@ -97,7 +97,7 @@ int contar(NoLista *inicio) {
     return total;
 }
 
-NoLista *maiorSalario(NoLista *inicio) {
+NoLista *listaMaiorSalario(NoLista *inicio) {
     if (inicio == NULL) {
         return NULL;
     }
@@ -113,7 +113,7 @@ NoLista *maiorSalario(NoLista *inicio) {
     return maior;
 }
 
-void liberar(NoLista **inicio) {
+void listaLiberar(NoLista **inicio) {
     NoLista *atual = *inicio;
     while (atual != NULL) {
         NoLista *proximo = atual->proximo;

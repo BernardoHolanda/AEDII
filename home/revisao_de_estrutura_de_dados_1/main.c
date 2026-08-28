@@ -5,11 +5,11 @@
 int main(void) {
     NoLista *primeiro = NULL;
 
-    inserirFim(&primeiro, criarNo(1001, "Aderbal Silva", 28, 1500.00f));
-    inserirFim(&primeiro, criarNo(1002, "Mariele Franco", 38, 1900.00f));
-    inserirFim(&primeiro, criarNo(1003, "Carlos Nunes", 45, 2200.00f));
+    listaInserirFim(&primeiro, listaCriarNo(1001, "Aderbal Silva", 28, 1500.00f));
+    listaInserirFim(&primeiro, listaCriarNo(1002, "Mariele Franco", 38, 1900.00f));
+    listaInserirFim(&primeiro, listaCriarNo(1003, "Carlos Nunes", 45, 2200.00f));
 
-    listar(primeiro);
-    liberar(&primeiro);
+    listaExibir(primeiro);
+    listaLiberar(&primeiro);
     return 0;
 }

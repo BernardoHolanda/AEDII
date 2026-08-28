@@ -7,20 +7,20 @@ typedef struct noLista {
     struct noLista *proximo;
 } NoLista;
 
-NoLista *criarNo(int matricula, const char *nome, int idade, float salario);
+NoLista *listaCriarNo(int matricula, const char *nome, int idade, float salario);
 
-void inserirFim(NoLista **inicio, NoLista *novo);
+void listaInserirFim(NoLista **inicio, NoLista *novo);
 
-void listar(NoLista *inicio);
+void listaExibir(NoLista *inicio);
 
-NoLista *buscar(NoLista *inicio, int matricula);
+NoLista *listaBuscar(NoLista *inicio, int matricula);
 
-int remover(NoLista **inicio, int matricula);
+int listaRemover(NoLista **inicio, int matricula);
 
-int contar(NoLista *inicio);
+int listaContar(NoLista *inicio);
 
-NoLista *maiorSalario(NoLista *inicio);
+NoLista *listaMaiorSalario(NoLista *inicio);
 
-void liberar(NoLista **inicio);
+void listaLiberar(NoLista **inicio);
 
 #endif
