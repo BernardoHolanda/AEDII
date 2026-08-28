@@ -16,8 +16,7 @@ static int maiorInt(int a, int b) {
 }
 
 static void atualizarAltura(NoArvore *no) {
-    no->altura = 1 + maiorInt(alturaGuardada(no->esquerda),
-                              alturaGuardada(no->direita));
+    no->altura = 1 + maiorInt(alturaGuardada(no->esquerda), alturaGuardada(no->direita));
 }
 
 static int fatorBalanceamento(NoArvore *no) {
@@ -155,8 +154,7 @@ NoArvore *arvoreRemover(NoArvore *raiz, int matricula, int *removido) {
         *removido = 1;
 
         if (raiz->esquerda == NULL || raiz->direita == NULL) {
-            NoArvore *filho = (raiz->esquerda != NULL) ? raiz->esquerda
-                                                       : raiz->direita;
+            NoArvore *filho = (raiz->esquerda != NULL) ? raiz->esquerda : raiz->direita;
             free(raiz);
             return filho;
         }
@@ -165,9 +163,7 @@ NoArvore *arvoreRemover(NoArvore *raiz, int matricula, int *removido) {
         raiz->dados = sucessor->dados;
 
         int descartado = 0;
-        raiz->direita = arvoreRemover(raiz->direita,
-                                      sucessor->dados.matricula,
-                                      &descartado);
+        raiz->direita = arvoreRemover(raiz->direita, sucessor->dados.matricula, &descartado);
     }
 
     return rebalancear(raiz);
@@ -228,8 +224,7 @@ int arvoreAltura(NoArvore *raiz) {
     if (raiz == NULL) {
         return 0;
     }
-    return 1 + maiorInt(arvoreAltura(raiz->esquerda),
-                        arvoreAltura(raiz->direita));
+    return 1 + maiorInt(arvoreAltura(raiz->esquerda), arvoreAltura(raiz->direita));
 }
 
 int arvoreContarFolhas(NoArvore *raiz) {

@@ -213,29 +213,23 @@ static void exibirMaiorSalario(NoLista *lista) {
 
 static void cadastrarIniciais(NoLista **lista, NoArvore **raiz) {
     static const Funcionario iniciais[] = {
-        {1005, "Aderbal Silva",   28, 1500.00f},
-        {1002, "Mariele Franco",  38, 1900.00f},
-        {1008, "Carlos Nunes",    45, 2200.00f},
-        {1001, "Joana Prado",     31, 3100.00f},
-        {1004, "Rafael Amorim",   26, 1750.50f},
-        {1007, "Beatriz Lemos",   52, 4300.00f},
-        {1010, "Diego Martins",   35, 2650.00f},
-        {1003, "Helena Vasques",  41, 5200.75f},
-        {1006, "Tiago Ferreira",  29, 1980.00f},
-        {1009, "Larissa Coelho",  47, 3875.25f}
+        {1001, "Aderbal Silva", 28, 1500.00f},
+        {1002, "Mariele Barbosa", 38, 1900.00f},
+        {1003, "Carlos Nunes", 45, 2200.00f},
+        {1004, "Joana Prado", 31, 3100.00f},
+        {1005, "Rafael Amorim", 26, 1750.50f},
+        {1006, "Beatriz Lemos", 52, 4300.00f},
+        {1007, "Diego Martins", 35, 2650.00f},
+        {1008, "Helena Vasques", 41, 5200.75f},
+        {1009, "Tiago Ferreira", 29, 1980.00f},
+        {1010, "Larissa Coelho", 47, 3875.25f}
     };
 
     const int total = (int) (sizeof(iniciais) / sizeof(iniciais[0]));
 
     for (int i = 0; i < total; i++) {
-        NoLista *entradaLista = listaCriarNo(iniciais[i].matricula,
-                                             iniciais[i].nome,
-                                             iniciais[i].idade,
-                                             iniciais[i].salario);
-        NoArvore *entradaArvore = arvoreCriarNo(iniciais[i].matricula,
-                                                iniciais[i].nome,
-                                                iniciais[i].idade,
-                                                iniciais[i].salario);
+        NoLista *entradaLista = listaCriarNo(iniciais[i].matricula, iniciais[i].nome, iniciais[i].idade, iniciais[i].salario);
+        NoArvore *entradaArvore = arvoreCriarNo(iniciais[i].matricula, iniciais[i].nome, iniciais[i].idade, iniciais[i].salario);
 
         if (entradaLista == NULL || entradaArvore == NULL) {
             fprintf(stderr, "Erro: memoria insuficiente na carga inicial\n");
