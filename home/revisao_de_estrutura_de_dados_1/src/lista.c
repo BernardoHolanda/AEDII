@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include "lista.h"
 
-
 NoLista *listaCriarNo(int matricula, const char *nome, int idade, float salario) {
     NoLista *novo = malloc(sizeof(NoLista));
     if (novo == NULL) {
@@ -47,10 +46,7 @@ void listaExibir(NoLista *inicio) {
 
     while (inicio != NULL) {
         printf("=============================\n");
-        printf("Matricula: %d\n", inicio->dados.matricula);
-        printf("Nome: %s\n", inicio->dados.nome);
-        printf("Idade: %d\n", inicio->dados.idade);
-        printf("Salario: %.2f\n", inicio->dados.salario);
+        funcionarioExibir(&inicio->dados);
         inicio = inicio->proximo;
     }
     printf("=============================\n");
@@ -70,7 +66,7 @@ int listaRemover(NoLista **inicio, int matricula) {
     NoLista *atual = *inicio;
     NoLista *anterior = NULL;
 
-     while (atual != NULL && atual->dados.matricula != matricula) {
+    while (atual != NULL && atual->dados.matricula != matricula) {
         anterior = atual;
         atual = atual->proximo;
     }
