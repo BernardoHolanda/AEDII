@@ -1,23 +1,20 @@
 FLAGS := -Wall -Wextra -g -fsanitize=address,undefined
 
-FONTES_C   := $(shell find home -name '*.c' 2>/dev/null)
-FONTES_CPP := $(shell find home -name '*.cpp' 2>/dev/null)
+.SECONDEXPANSION:
 
-vpath %.c   $(sort $(dir $(FONTES_C)))
-vpath %.cpp $(sort $(dir $(FONTES_CPP)))
-
-BIN := $(addprefix bin/,$(basename $(notdir $(FONTES_C)) $(notdir $(FONTES_CPP))))
-
-all: $(BIN)
-	@test -n "$(BIN)" || echo "Nenhum .c/.cpp em home/ ainda."
-
-bin/%: %.c
+# home/nome.c -> bin/nome
+bin/%: home/%.c
 	@mkdir -p bin
 	gcc -std=c17 $(FLAGS) $< -o $@ -lm
 
-bin/%: %.cpp
+bin/%: home/%.cpp
 	@mkdir -p bin
 	g++ -std=c++20 $(FLAGS) $< -o $@ -lm
+
+# home/nome/ -> bin/nome, linkando todos os .c de dentro (inclusive src/)
+bin/%: $$(shell find home/$$* -name '*.c' 2>/dev/null)
+	@mkdir -p bin
+	gcc -std=c17 $(FLAGS) $^ -o $@ -lm
 
 run: bin/$(F)
 	@./bin/$(F)
@@ -25,4 +22,4 @@ run: bin/$(F)
 clean:
 	rm -rf bin
 
-.PHONY: all run clean
+.PHONY: run clean
